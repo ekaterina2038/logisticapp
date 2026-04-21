@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Manager — Заказчики</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <h1>🚚 Transport Manager</h1>
+        <p>Справочник заказчиков ООО «МебельСтрой»</p>
+    </header>
+
+   <nav class="top-nav">
+    <a href="index.html">Главная</a>
+    <a href="requests.html">Заявки</a>
+    <a href="drivers.html">Водители</a>
+    <a href="vehicles.html">Транспорт</a>
+    <a href="customers.html">Заказчики</a>
+    <a href="carriers.html">Перевозчики</a>
+</nav>
+
+    <section class="form-section">
+        <h2>Добавить заказчика</h2>
+
+        <form id="customerForm">
+            <div class="company-grid">
+                <input type="text" id="customerName" placeholder="Название компании" required>
+                <input type="text" id="customerInn" placeholder="ИНН" required>
+                <input type="text" id="customerKpp" placeholder="КПП" required>
+                <input type="text" id="customerManager" placeholder="Контактное лицо / менеджер" required>
+                <input type="text" id="customerPhone" placeholder="Телефон менеджера" required>
+                <input type="email" id="customerEmail" placeholder="Email менеджера">
+                <input type="text" id="customerAddress" placeholder="Юридический адрес" required>
+                <textarea id="customerBank" placeholder="Банковские реквизиты" required></textarea>
+            </div>
+
+            <button type="submit" class="primary-btn">Сохранить заказчика</button>
+        </form>
+    </section>
+
+    <section class="table-section">
+        <h2>Список заказчиков</h2>
+        <table class="main-table">
+            <thead>
+            <tr>
+                <th>Компания</th>
+                <th>ИНН</th>
+                <th>КПП</th>
+                <th>Юридический адрес</th>
+                <th>Банковские реквизиты</th>
+                <th>Менеджер</th>
+                <th>Контакты</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody id="customersTable"></tbody>
+        </table>
+    </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

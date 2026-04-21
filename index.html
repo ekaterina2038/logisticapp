@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Manager — Главная</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <h1>🚚 Transport Manager</h1>
+        <p>Программный модуль для автоматизации транспортной логистики предприятия ООО «МебельСтрой»</p>
+    </header>
+
+   <nav class="top-nav">
+    <a href="index.html">Главная</a>
+    <a href="requests.html">Заявки</a>
+    <a href="drivers.html">Водители</a>
+    <a href="vehicles.html">Транспорт</a>
+    <a href="customers.html">Заказчики</a>
+    <a href="carriers.html">Перевозчики</a>
+</nav>
+
+    <section class="hero-section">
+        <h2>Панель управления</h2>
+        <p>Краткий обзор текущего состояния транспортных заявок, водителей и транспорта.</p>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span>Всего заявок</span>
+            <strong id="totalRequests">0</strong>
+        </div>
+        <div class="stat-card">
+            <span>В работе</span>
+            <strong id="inProgressCount">0</strong>
+        </div>
+        <div class="stat-card">
+            <span>Выполнено</span>
+            <strong id="doneCount">0</strong>
+        </div>
+        <div class="stat-card">
+            <span>Отменено</span>
+            <strong id="cancelledCount">0</strong>
+        </div>
+        <div class="stat-card">
+            <span>Водителей</span>
+            <strong id="driversCount">0</strong>
+        </div>
+        <div class="stat-card">
+            <span>Транспорта</span>
+            <strong id="vehiclesCount">0</strong>
+        </div>
+    </section>
+
+    <section>
+        <h2>Последние заявки</h2>
+        <table class="main-table">
+            <thead>
+    <tr>
+        <th>Дата выезда</th>
+        <th>Дата прибытия</th>
+        <th>Перевозчик</th>
+        <th>Водитель</th>
+        <th>Транспорт</th>
+        <th>Заказчик</th>
+        <th>Груз</th>
+        <th>Статус</th>
+    </tr>
+</thead>
+            <tbody id="recentRequestsTable"></tbody>
+        </table>
+    </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

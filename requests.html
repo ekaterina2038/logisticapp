@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Manager — Заявки</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <h1>🚚 Transport Manager</h1>
+        <p>Учёт транспортных заявок предприятия ООО «МебельСтрой»</p>
+    </header>
+
+   <nav class="top-nav">
+    <a href="index.html">Главная</a>
+    <a href="requests.html">Заявки</a>
+    <a href="drivers.html">Водители</a>
+    <a href="vehicles.html">Транспорт</a>
+    <a href="customers.html">Заказчики</a>
+    <a href="carriers.html">Перевозчики</a>
+</nav>
+
+    <section class="form-section">
+        <h2>Новая заявка</h2>
+
+      <form id="requestForm">
+    <div class="request-grid">
+        <div class="form-field">
+    <label for="departureDate">Дата выезда</label>
+    <input type="date" id="departureDate" required>
+    <div class="time-wrap" id="departureTimeWrap" hidden>
+        <label for="departureTime">Время выезда</label>
+        <input type="time" id="departureTime">
+    </div>
+</div>
+
+<div class="form-field">
+    <label for="arrivalDate">Дата прибытия</label>
+    <input type="date" id="arrivalDate" required>
+    <div class="time-wrap" id="arrivalTimeWrap" hidden>
+        <label for="arrivalTime">Время прибытия</label>
+        <input type="time" id="arrivalTime">
+    </div>
+</div>
+
+        <div class="form-field">
+    <label for="from">Откуда</label>
+    <input type="text" id="from" placeholder="Нажмите для ввода адреса" readonly>
+</div>
+
+<div class="form-field">
+    <label for="to">Куда</label>
+    <input type="text" id="to" placeholder="Нажмите для ввода адреса" readonly>
+</div>
+
+        <div class="form-field">
+            <label for="carrier">Перевозчик</label>
+            <select id="carrier" required></select>
+        </div>
+
+        <div class="form-field">
+            <label for="driver">Водитель</label>
+            <select id="driver" required></select>
+        </div>
+
+        <div class="form-field">
+            <label for="vehicle">Транспорт</label>
+            <select id="vehicle" required></select>
+        </div>
+
+        <div class="form-field">
+            <label for="customer">Заказчик</label>
+            <select id="customer" required></select>
+        </div>
+        <div class="form-field">
+    <label for="cargoName">Название груза</label>
+    <input type="text" id="cargoName" placeholder="Например: диваны, шкафы" required>
+</div>
+
+<div class="form-field">
+    <label for="cargoWeight">Вес груза</label>
+    <input type="number" id="cargoWeight" placeholder="Вес в тоннах" step="1" min="0" required>
+</div>
+
+<div class="form-field">
+    <label for="transportCost">Стоимость перевозки</label>
+    <input type="number" id="transportCost" placeholder="Стоимость в рублях" step="500" min="0" required>
+</div>
+
+        <div class="form-field">
+            <label for="status">Статус</label>
+            <select id="status">
+                <option value="Без статуса" selected>Без статуса</option>
+                <option value="Заказ принят">Заказ принят</option>
+                <option value="В работе">В работе</option>
+                <option value="Выполнена">Выполнена</option>
+                <option value="Отмена заказа">Отмена заказа</option>
+            </select>
+        </div>
+    </div>
+
+    <button type="submit" class="primary-btn">Сохранить заявку</button>
+</form>
+    </section>
+
+   <section class="table-section">
+    <div class="section-head">
+        <h2>Список заявок</h2>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Поиск по заявкам">
+            <select id="statusFilter">
+                <option value="Все">Все статусы</option>
+                <option value="Без статуса">Без статуса</option>
+                <option value="Заказ принят">Заказ принят</option>
+                <option value="В работе">В работе</option>
+                <option value="Выполнена">Выполнена</option>
+                <option value="Отмена заказа">Отмена заказа</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="table-scroll">
+        <table class="main-table">
+            <thead>
+                <tr>
+                    <th>Дата выезда</th>
+                    <th>Дата прибытия</th>
+                    <th>Перевозчик</th>
+                    <th>Водитель</th>
+                    <th>Транспорт</th>
+                    <th>Заказчик</th>
+                    <th>Груз</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+            <tbody id="requestsTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<div id="locationModal" class="modal hidden">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="locationModalTitle">Подробный адрес</h3>
+            <button type="button" class="modal-close" onclick="closeLocationModal()">×</button>
+        </div>
+
+        <input type="hidden" id="locationTargetId">
+
+        <div class="modal-grid">
+            <div class="form-field">
+                <label for="locationCountry">Страна</label>
+                <input type="text" id="locationCountry">
+            </div>
+            <div class="form-field">
+                <label for="locationRegion">Область</label>
+                <input type="text" id="locationRegion">
+            </div>
+            <div class="form-field">
+                <label for="locationDistrict">Район</label>
+                <input type="text" id="locationDistrict">
+            </div>
+            <div class="form-field">
+                <label for="locationCity">Город</label>
+                <input type="text" id="locationCity" required>
+            </div>
+            <div class="form-field">
+                <label for="locationStreet">Улица</label>
+                <input type="text" id="locationStreet">
+            </div>
+            <div class="form-field">
+                <label for="locationHouse">Дом</label>
+                <input type="text" id="locationHouse">
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="primary-btn" onclick="saveLocationModal()">Сохранить</button>
+            <button type="button" class="secondary-btn" onclick="closeLocationModal()">Отмена</button>
+        </div>
+    </div>
+</div>
+
+<div id="requestDetailsModal" class="modal hidden">
+    <div class="modal-card modal-card-wide">
+        <div class="modal-header">
+            <h3>Карточка заявки</h3>
+            <button type="button" class="modal-close" onclick="closeRequestDetailsModal()">×</button>
+        </div>
+
+        <div id="requestDetailsContent"></div>
+
+        <div class="modal-actions">
+            <button type="button" class="secondary-btn" onclick="editRequestFromModal()">Редактировать</button>
+            <button type="button" class="danger-btn" onclick="deleteRequestFromModal()">Удалить</button>
+            <button type="button" class="primary-btn" onclick="closeRequestDetailsModal()">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

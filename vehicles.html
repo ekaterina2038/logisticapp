@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Manager — Транспорт</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <h1>🚚 Transport Manager</h1>
+        <p>Справочник транспортных средств</p>
+    </header>
+
+   <nav class="top-nav">
+    <a href="index.html">Главная</a>
+    <a href="requests.html">Заявки</a>
+    <a href="drivers.html">Водители</a>
+    <a href="vehicles.html">Транспорт</a>
+    <a href="customers.html">Заказчики</a>
+    <a href="carriers.html">Перевозчики</a>
+</nav>
+
+    <section class="form-section">
+        <h2>Добавить транспорт</h2>
+
+        <form id="vehicleForm">
+    <div class="filter-grid">
+        <input type="text" id="vehicleNumber" placeholder="Госномер" required>
+        <input type="text" id="vehicleType" placeholder="Тип транспорта" required>
+        <input type="text" id="vehicleCapacity" placeholder="Грузоподъёмность">
+
+        <select id="vehicleCarrier" required></select>
+
+        <select id="vehicleStatus">
+            <option value="Свободен">Свободен</option>
+            <option value="Занят">Занят</option>
+        </select>
+    </div>
+
+    <button type="submit" class="primary-btn">Сохранить транспорт</button>
+</form>
+    </section>
+
+    <section class="table-section">
+        <h2>Список транспорта</h2>
+        <table class="main-table">
+            <thead>
+            <tr>
+                <th>Госномер</th>
+                <th>Тип</th>
+                <th>Грузоподъёмность</th>
+                <th>Перевозчик</th>
+                <th>Статус</th>
+                <th></th>
+            </tr>
+            </thead>
+        <tbody id="vehiclesTable"></tbody>
+        </table>
+    </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
